@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/icon.svg" width="112" height="112" alt="SpeakMore icon: an indigo seal carved with five sound bars" />
+  <img src="assets/icon.svg" width="112" height="112" alt="Speakmore icon: an indigo seal carved with five sound bars" />
 </p>
 
-<h1 align="center">SpeakMore</h1>
+<h1 align="center">Speakmore</h1>
 
 <p align="center">
   <b>Speak it written. Select to translate.</b><br>
@@ -25,7 +25,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://media.speakmore.zephyrxiang.com/readme/home-dark.en.b62afdba.webp" />
-  <img src="https://media.speakmore.zephyrxiang.com/readme/home.en.00376692.webp" alt="SpeakMore home window: the title Speak it written. Select to translate., the hotkeys of the three features, word count, time saved, speaking rate and daily heatmap, with the active recognition mode" />
+  <img src="https://media.speakmore.zephyrxiang.com/readme/home.en.00376692.webp" alt="Speakmore home window: the title Speak it written. Select to translate., the hotkeys of the three features, word count, time saved, speaking rate and daily heatmap, with the active recognition mode" />
 </picture>
 
 ## Three features
@@ -106,7 +106,7 @@ All three start from Right ⌥ (Right Alt on Windows): on its own for voice inpu
 **macOS**
 
 - Requires macOS 12 or later.
-- Open the dmg and drag SpeakMore into Applications.
+- Open the dmg and drag Speakmore into Applications.
 - Signed with a Developer ID and notarized by Apple.
 
 **Windows**
@@ -133,14 +133,14 @@ irm https://dl.zephyrxiang.com/speakmore/install.ps1 | iex
 **Storage location**
 
 - The program, on-device models, settings, history and recordings are kept in one folder, by default `~/.speakmore` (`%USERPROFILE%\.speakmore` on Windows).
-- A different place, such as another disk, can be chosen on first install: the Mac app asks when it first opens, the Windows installer asks before installing, and the terminal installation asks in the terminal. SpeakMore is kept in `.speakmore` inside the chosen folder.
-- To change it later, use Settings › General › Storage location, or run `speakmore move <folder>`; everything is moved together and SpeakMore reopens when done.
+- A different place, such as another disk, can be chosen on first install: the Mac app asks when it first opens, the Windows installer asks before installing, and the terminal installation asks in the terminal. Speakmore is kept in `.speakmore` inside the chosen folder.
+- To change it later, use Settings › General › Storage location, or run `speakmore move <folder>`; everything is moved together and Speakmore reopens when done.
 - The disk must be formatted as APFS, Mac OS Extended or NTFS; exFAT and FAT32 USB sticks and external drives are not supported.
 
 <details>
 <summary><b>Installer and terminal installation compared</b></summary>
 
-- The installer provides a standalone app; macOS permissions are granted to SpeakMore itself, and it can open at login.
+- The installer provides a standalone app; macOS permissions are granted to Speakmore itself, and it can open at login.
 - The terminal installation on macOS runs from the terminal; permissions are granted to that terminal.
 - On Windows, both methods install the same files into `%USERPROFILE%\.speakmore` and add a Start menu entry.
 - Both share settings, history and the `speakmore` command; run only one at a time.
@@ -149,7 +149,7 @@ irm https://dl.zephyrxiang.com/speakmore/install.ps1 | iex
 
 ## 🧭 Usage
 
-SpeakMore resides in the menu bar (the notification area on Windows). All three features are triggered by hotkeys and work in any app, without opening the main window.
+Speakmore resides in the menu bar (the notification area on Windows). All three features are triggered by hotkeys and work in any app, without opening the main window.
 
 ### Voice input
 
@@ -347,7 +347,7 @@ The **Engine** page has two sections: voice input and voice translation share th
 - On-device models handle the transcription step: voice input in Offline mode, and transcription for both voice input and voice translation in Hybrid mode, can run on this machine.
 - The same on-device models run on every supported device.
 - An available graphics card is used first.
-- Without a usable graphics card, SpeakMore falls back to the CPU automatically.
+- Without a usable graphics card, Speakmore falls back to the CPU automatically.
 
 | Device | Acceleration | Model | Per dictation |
 | --- | --- | --- | --- |
@@ -380,7 +380,7 @@ The **Engine** page has two sections: voice input and voice translation share th
 
 ## 💸 Cost freedom
 
-- SpeakMore is free.
+- Speakmore is free.
 - Model usage is billed directly by each vendor, according to actual use.
 - The home window tracks spending for today, this month and all time: bars and a trend line show the course, with each model's cost and share below; all three features are included.
 
@@ -413,7 +413,7 @@ Voice input compared with every Typeless plan (heavy use, 100 dictations a day):
     <td>Enterprise</td><td>Quote</td><td>Quote</td><td>Unlimited</td><td>Typeless<sup>1</sup></td><td>Yes</td>
   </tr>
   <tr>
-    <td rowspan="4"><b>SpeakMore</b></td><td><b>Fully On-device</b></td><td><b>$0</b></td><td><b>$0</b></td><td>Unlimited</td><td><b>On device</b></td><td><b>No</b></td>
+    <td rowspan="4"><b>Speakmore</b></td><td><b>Fully On-device</b></td><td><b>$0</b></td><td><b>$0</b></td><td>Unlimited</td><td><b>On device</b></td><td><b>No</b></td>
   </tr>
   <tr>
     <td><b>On-device + DeepSeek</b></td><td><b>$0.39</b></td><td><b>$4.70</b></td><td>Unlimited</td><td>DeepSeek</td><td><b>No</b></td>
@@ -426,7 +426,7 @@ Voice input compared with every Typeless plan (heavy use, 100 dictations a day):
   </tr>
 </table>
 
-<sub>With On-device + DeepSeek, only the transcribed text is sent to DeepSeek. Typeless prices from <a href="https://www.typeless.com/pricing">typeless.com/pricing</a> (2026-10-17). SpeakMore figures are estimates on the basis of the setups table above; usage within Gemini's free tier incurs no cost.<br>
+<sub>With On-device + DeepSeek, only the transcribed text is sent to DeepSeek. Typeless prices from <a href="https://www.typeless.com/pricing">typeless.com/pricing</a> (2026-10-17). Speakmore figures are estimates on the basis of the setups table above; usage within Gemini's free tier incurs no cost.<br>
 <sup>1</sup> Sent to Typeless servers together with the active application, window title and on-screen text; see the <a href="targets/typeless/docs/06-context-capture-and-privacy.md">reverse-engineering notes</a> (Chinese).</sub>
 
 ## 📊 Benchmarks
@@ -473,7 +473,7 @@ Voice input compared with every Typeless plan (heavy use, 100 dictations a day):
 - **Signed and notarized**: the Mac app carries a Developer ID signature and Apple notarization.
 - **Verifiable**: every package has a SHA-256 checksum.
 - **Reverse-engineered**: the Typeless client is documented in [18 notes](targets/typeless/docs/00-overview.md) (Chinese).
-- **Independently implemented**: SpeakMore was written from scratch and contains no Typeless code or keys.
+- **Independently implemented**: Speakmore was written from scratch and contains no Typeless code or keys.
 
 ## 🧑‍💻 For developers
 
@@ -583,7 +583,7 @@ flowchart LR
 | `localModelMemory` | `resident` | On-device transcription model memory: `resident` / `1m` / `5m` / `10m` / `30m` |
 | `barHint` | `on` | Hint line above the voice bar: `on` / `off` |
 | `livePreview` | `on` | Preview words on the voice bar while speaking (on-device recognition only, last few seconds): `on` / `off` |
-| `dockIcon` | `on` | Show SpeakMore in the Mac Dock: `on` / `off` (menu bar only) |
+| `dockIcon` | `on` | Show Speakmore in the Mac Dock: `on` / `off` (menu bar only) |
 | `outputScript` | `simplified` | Script of dictated Chinese: `simplified` / `traditional-hk` / `traditional-tw` |
 | `theme` | `ink` | Theme: `ink` / `cinnabar` / `indigo` |
 | `language` | `system` | Language: `system` / `en` / `zh-CN` / `zh-TW` |
@@ -629,7 +629,7 @@ flowchart LR
 | Accessibility | Inserting text with a simulated ⌘V; reading the selected text (selection translation); holding back `esc`, combination hotkeys and keys pressed while recording, so they don't reach the active app |
 
 - The app requests these permissions during onboarding; once Input Monitoring is on, one press of the voice input hotkey confirms it works.
-- With the terminal installation, permissions are granted to the terminal that runs SpeakMore.
+- With the terminal installation, permissions are granted to the terminal that runs Speakmore.
 - On Windows, only microphone access is required (Settings › Privacy & security › Microphone).
 
 </details>
@@ -652,7 +652,7 @@ flowchart LR
 - The key decryption secret is held in the Keychain (bound to the account by DPAPI on Windows); a copied key file cannot be decrypted.
 - Logs contain lengths, timings and usage only; dictated content, selected text and keys are never logged.
 - On-device models are downloaded on request and verified against SHA-256.
-- Outside this directory: the Keychain entry, granted system permissions, and SpeakMore in Applications.
+- Outside this directory: the Keychain entry, granted system permissions, and Speakmore in Applications.
 - On Windows, also the Start menu shortcut, a Path entry and the open-at-login entry.
 - When the storage location is not the default, a location file records it: `~/Library/Application Support/com.zephyrxiang.speakmore/location.json` (`%LOCALAPPDATA%\SpeakMore\location.json` on Windows).
 
@@ -673,7 +673,7 @@ flowchart LR
 | On Windows, the hotkey or selection translation doesn't work in some windows | That window runs as administrator, and Windows doesn't pass its keys or selection to other programs; the voice bar or card says so |
 | A command times out | Run `speakmore stop`, then `speakmore` |
 | No menu bar icon | Run `speakmore settings` |
-| SpeakMore's folder can't be found | If the storage location is on an external drive, connect it first |
+| Speakmore's folder can't be found | If the storage location is on an external drive, connect it first |
 
 - "Not verified" means the vendor was unreachable at startup and the stored key is in use.
 - A failed check is usually caused by an incorrect model name or thinking level; `speakmore config unset model` restores the default.
@@ -684,11 +684,11 @@ flowchart LR
 <details>
 <summary><b>🔄 Updating and uninstalling</b></summary>
 
-- **Update**: in the app, Settings › General › Software update checks for and installs new versions; `speakmore update` in a terminal does the same. Both use one update process: download and verify in the background first, then replace the terminal installation and SpeakMore.app, and reopen whichever was running. SpeakMore stops only while the files are being replaced. Updates download only what changed, usually a few MB.
+- **Update**: in the app, Settings › General › Software update checks for and installs new versions; `speakmore update` in a terminal does the same. Both use one update process: download and verify in the background first, then replace the terminal installation and SpeakMore.app, and reopen whichever was running. Speakmore stops only while the files are being replaced. Updates download only what changed, usually a few MB.
 - **0.10.1 and earlier**: these versions cannot detect later releases; reinstall once. On a Mac, download the new dmg and install it over the existing copy, or run the terminal install command again; on Windows, run the installer or the install command again.
 - **Preserved on update**: settings, keys, history, recordings and the dictionary.
 - **Downgrading to 0.11.0 or earlier**: older versions only know the default place; run `speakmore move ~` first to move back to it.
-- **Uninstall**: `speakmore uninstall` stops SpeakMore and removes the entire directory, the command, the location file and the Keychain entry.
+- **Uninstall**: `speakmore uninstall` stops Speakmore and removes the entire directory, the command, the location file and the Keychain entry.
 - **Uninstall on Windows**: also removes the Path entry, Start menu shortcut and open-at-login entry.
 - **Keep data**: add `--keep-data` to preserve settings, keys, history, recordings and the dictionary.
 - **Uninstall, app only**: quit it from the menu bar and move it to the Trash.
@@ -700,4 +700,4 @@ flowchart LR
 - [MIT](LICENSE).
 - Files under `.claude/skills/` are from [REA](https://github.com/morluto/rea) and are covered by its own MIT license.
 - The three avatars in the onboarding demo (`src/renderer/onboarding/avatars/`) are free stock photos: [Pexels 7705905](https://www.pexels.com/photo/7705905/) (ShotPot), [Pexels 3936894](https://www.pexels.com/photo/3936894/) (Татьяна Танатова) and [Unsplash 0-LBoX_pAiA](https://unsplash.com/photos/0-LBoX_pAiA) (Adi Probo), under the Pexels and Unsplash licenses.
-- The name pays tribute to Typeless. SpeakMore is an independent implementation based on reverse-engineering notes and is not affiliated with Typeless.
+- The name pays tribute to Typeless. Speakmore is an independent implementation based on reverse-engineering notes and is not affiliated with Typeless.
