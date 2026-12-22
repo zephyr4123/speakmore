@@ -205,7 +205,7 @@ function nativeChord(codes, platform) {
 const thinkingFor = (provider) => (provider?.thinkingLevels ? SETTINGS.thinking.value : null);
 const WINDOWS = process.platform === "win32";
 /**
- * 菜单栏图标：印章上的五道声波。macOS 上文件名带 Template，系统按菜单栏的深浅反色，@2x 那张由系统自己挑；
+ * 菜单栏图标：折成 S 的丝带。macOS 上文件名带 Template，系统按菜单栏的深浅反色，@2x 那张由系统自己挑；
  * Windows 的通知区域不会反色，用带颜色的应用图标，.ico 里各个尺寸都有（scripts/build/make-icon.sh）
  */
 const TRAY_ICON = join(import.meta.dirname, "../../assets", WINDOWS ? "icon.ico" : "trayTemplate.png");

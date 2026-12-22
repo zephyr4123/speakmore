@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/icon.svg" width="112" height="112" alt="SpeakMore 图标：靛青底印章，刻五道声波" />
+  <img src="assets/icon.svg" width="112" height="112" alt="Speakmore 图标：一条丝带折成字母 S" />
 </p>
 
-<h1 align="center">SpeakMore</h1>
+<h1 align="center">Speakmore</h1>
 
 <p align="center">
   <b>口述成文，划词即译。</b><br>
@@ -25,7 +25,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://media.speakmore.zephyrxiang.com/readme/home-dark.zh-CN.d9028b96.webp" />
-  <img src="https://media.speakmore.zephyrxiang.com/readme/home.zh-CN.c0962793.webp" alt="SpeakMore 主窗口首页：标题为口述成文，划词即译，下方为三项功能的快捷键、字数、节省时间、语速与每日热力图，右上角为当前识别方式" />
+  <img src="https://media.speakmore.zephyrxiang.com/readme/home.zh-CN.c0962793.webp" alt="Speakmore 主窗口首页：标题为口述成文，划词即译，下方为三项功能的快捷键、字数、节省时间、语速与每日热力图，右上角为当前识别方式" />
 </picture>
 
 ## 三项功能
@@ -106,7 +106,7 @@
 **macOS**
 
 - 系统要求：macOS 12 及以上。
-- 打开 dmg，将 SpeakMore 拖入"应用程序"。
+- 打开 dmg，将 Speakmore 拖入"应用程序"。
 - 安装包已使用 Developer ID 签名，并通过 Apple 公证。
 
 **Windows**
@@ -133,14 +133,14 @@ irm https://dl.zephyrxiang.com/speakmore/install.ps1 | iex
 **存储位置**
 
 - 程序、本机模型、设置、历史记录与录音统一保存在一个文件夹中，默认为 `~/.speakmore`（Windows 为 `%USERPROFILE%\.speakmore`）。
-- 首次安装时可另选位置，例如其他磁盘：Mac App 首次打开时询问，Windows 安装程序在安装前询问，终端安装在命令行中询问。SpeakMore 保存在所选文件夹中的 `.speakmore`。
+- 首次安装时可另选位置，例如其他磁盘：Mac App 首次打开时询问，Windows 安装程序在安装前询问，终端安装在命令行中询问。Speakmore 保存在所选文件夹中的 `.speakmore`。
 - 之后可在「设置 › 通用 › 存储位置」更改，或执行 `speakmore move <文件夹>`；全部文件整体迁移，完成后自动重新打开。
 - 所选磁盘需为 APFS、Mac OS 扩展或 NTFS 格式；exFAT、FAT32 格式的 U 盘与移动硬盘不支持。
 
 <details>
 <summary><b>安装包与终端安装的区别</b></summary>
 
-- 安装包为独立应用：macOS 权限授予 SpeakMore 本身，支持开机自启。
+- 安装包为独立应用：macOS 权限授予 Speakmore 本身，支持开机自启。
 - 终端安装在 macOS 上由终端启动，权限授予所用终端。
 - Windows 下两种方式的安装内容相同，均位于 `%USERPROFILE%\.speakmore`，并添加开始菜单项。
 - 两种方式共用设置、历史记录与 `speakmore` 命令，同一时间运行其一即可。
@@ -149,7 +149,7 @@ irm https://dl.zephyrxiang.com/speakmore/install.ps1 | iex
 
 ## 🧭 使用
 
-SpeakMore 常驻菜单栏（Windows 为任务栏通知区域）。三项功能均由快捷键触发，在任意应用中可用，无需打开主窗口。
+Speakmore 常驻菜单栏（Windows 为任务栏通知区域）。三项功能均由快捷键触发，在任意应用中可用，无需打开主窗口。
 
 ### 语音输入
 
@@ -265,7 +265,7 @@ macOS 上读取选中的文字需要辅助功能权限，首次引导中一并�
   <img src="https://media.speakmore.zephyrxiang.com/readme/vendors-light.zh-CN.f8b32f94.webp" width="860" alt="支持的厂商：Gemini、OpenAI、通义千问、阿里云百炼、DeepSeek、Kimi、智谱 GLM、MiniMax、SenseVoice，以及 OpenAI 兼容服务" />
 </picture>
 
-<sub>上述名称与标志归各自权利人所有，仅用于说明 SpeakMore 支持对接的服务。</sub>
+<sub>上述名称与标志归各自权利人所有，仅用于说明 Speakmore 支持对接的服务。</sub>
 
 **引擎页**分「语音」「划词」两段：语音输入与语音翻译共用「语音」一段的模型，划词翻译使用「划词」一段单独选择的文字模型。
 
@@ -380,7 +380,7 @@ macOS 上读取选中的文字需要辅助功能权限，首次引导中一并�
 
 ## 💸 费用自由
 
-- SpeakMore 本身免费。
+- Speakmore 本身免费。
 - 模型费用按实际用量，直接结算给厂商。
 - 首页按今天、本月、累计统计花费：柱状图与趋势线看走势，下方列出各模型的花费与占比；三项功能一并计入。
 
@@ -413,7 +413,7 @@ macOS 上读取选中的文字需要辅助功能权限，首次引导中一并�
     <td>企业版</td><td>需询价</td><td>需询价</td><td>不限</td><td>Typeless 服务器<sup>1</sup></td><td>需注册</td>
   </tr>
   <tr>
-    <td rowspan="4"><b>SpeakMore</b></td><td><b>纯本机</b></td><td><b>¥0</b></td><td><b>¥0</b></td><td>不限</td><td><b>本机</b></td><td><b>无需</b></td>
+    <td rowspan="4"><b>Speakmore</b></td><td><b>纯本机</b></td><td><b>¥0</b></td><td><b>¥0</b></td><td>不限</td><td><b>本机</b></td><td><b>无需</b></td>
   </tr>
   <tr>
     <td><b>本机 + DeepSeek</b></td><td><b>¥2.63</b></td><td><b>¥32</b></td><td>不限</td><td>仅文字 → DeepSeek</td><td><b>无需</b></td>
@@ -426,7 +426,7 @@ macOS 上读取选中的文字需要辅助功能权限，首次引导中一并�
   </tr>
 </table>
 
-<sub>Typeless 价格取自 <a href="https://www.typeless.com/pricing">typeless.com/pricing</a>（2026-10-17），美元按 6.71 折算人民币。SpeakMore 为估算值，口径同上文推荐组合；使用 Gemini 免费额度时不产生费用。<br>
+<sub>Typeless 价格取自 <a href="https://www.typeless.com/pricing">typeless.com/pricing</a>（2026-10-17），美元按 6.71 折算人民币。Speakmore 为估算值，口径同上文推荐组合；使用 Gemini 免费额度时不产生费用。<br>
 <sup>1</sup> 同时上传当前应用、窗口标题与屏幕文字，详见<a href="targets/typeless/docs/06-context-capture-and-privacy.md">逆向笔记</a>。</sub>
 
 ## 📊 评测
@@ -473,7 +473,7 @@ macOS 上读取选中的文字需要辅助功能权限，首次引导中一并�
 - **签名公证**：Mac 版经 Developer ID 签名与 Apple 公证。
 - **可校验**：全部安装包提供 SHA-256 校验值。
 - **逆向分析**：Typeless 客户端的拆解整理为 [18 篇笔记](targets/typeless/docs/00-overview.md)。
-- **独立实现**：SpeakMore 参照其交互从零实现，不含 Typeless 的任何代码与密钥。
+- **独立实现**：Speakmore 参照其交互从零实现，不含 Typeless 的任何代码与密钥。
 
 ## 🧑‍💻 开发者
 
@@ -583,7 +583,7 @@ flowchart LR
 | `localModelMemory` | `resident` | 本机转文字模型的内存：`resident` / `1m` / `5m` / `10m` / `30m` |
 | `barHint` | `on` | 悬浮条操作提示：`on` / `off` |
 | `livePreview` | `on` | 说话时在悬浮条上预览文字（只有本机识别有，只看最近几秒）：`on` / `off` |
-| `dockIcon` | `on` | Mac 的程序坞中显示 SpeakMore：`on` / `off`（只待在菜单栏） |
+| `dockIcon` | `on` | Mac 的程序坞中显示 Speakmore：`on` / `off`（只待在菜单栏） |
 | `outputScript` | `simplified` | 听写成品的中文字形：`simplified` / `traditional-hk` / `traditional-tw` |
 | `theme` | `ink` | 主题：`ink` / `cinnabar` / `indigo` |
 | `language` | `system` | 语言：`system` / `en` / `zh-CN` / `zh-TW` |
@@ -629,7 +629,7 @@ flowchart LR
 | 辅助功能 | 模拟 ⌘V 写入文字；读取选中的文字（划词翻译）；拦下 `esc`、组合快捷键与录制中的按键，不传给前台应用 |
 
 - App 在首次引导中申请上述权限，开启输入监控后按一次语音输入的快捷键即可确认生效。
-- 终端安装时，权限授予运行 SpeakMore 的终端。
+- 终端安装时，权限授予运行 Speakmore 的终端。
 - Windows 仅需麦克风权限（设置 › 隐私和安全性 › 麦克风）。
 
 </details>
@@ -652,7 +652,7 @@ flowchart LR
 - 密钥的解密密钥保存在钥匙串中（Windows 由 DPAPI 绑定账户），文件复制至他处无法解密。
 - 日志仅记录长度、耗时与用量，不记录口述内容、选中的文字与密钥。
 - 本机模型按需下载，并校验 SHA-256。
-- 目录之外：钥匙串条目、已授予的系统权限、"应用程序"中的 SpeakMore。
+- 目录之外：钥匙串条目、已授予的系统权限、"应用程序"中的 Speakmore。
 - Windows 另有开始菜单快捷方式、Path 条目与开机自启项。
 - 存储位置不在默认位置时，另有一个记录其位置的定位文件：`~/Library/Application Support/com.zephyrxiang.speakmore/location.json`（Windows 为 `%LOCALAPPDATA%\SpeakMore\location.json`）。
 
@@ -673,7 +673,7 @@ flowchart LR
 | Windows 上快捷键或划词在个别窗口中无效 | 该窗口以管理员身份运行，系统不向普通程序转发按键与选中的文字；悬浮条或卡片会提示 |
 | 命令提示"没有在 5 秒内回话" | 执行 `speakmore stop`，再执行 `speakmore` |
 | 菜单栏中无图标 | 按住 ⌘ 将部分图标拖出菜单栏，或执行 `speakmore settings` |
-| 提示找不到 SpeakMore 的目录 | 存储位置在移动硬盘上时，先连接该磁盘 |
+| 提示找不到 Speakmore 的目录 | 存储位置在移动硬盘上时，先连接该磁盘 |
 
 - "未验证"表示启动时未能连接厂商，暂用已保存的密钥。
 - 检测未通过多由模型名称或思考档位有误导致，`speakmore config unset model` 可恢复默认。
@@ -688,7 +688,7 @@ flowchart LR
 - **0.10.1 及更早版本**：无法检测到之后的版本，需重新安装一次：Mac 下载新版 dmg 覆盖安装，或重新运行终端安装命令；Windows 重新运行安装程序或安装命令。
 - **升级保留**：设置、密钥、历史记录、录音与词典。
 - **降级至 0.11.0 及更早版本**：旧版本仅识别默认位置，降级前先执行 `speakmore move ~` 迁回默认位置。
-- **卸载**：`speakmore uninstall` 停止 SpeakMore，删除整个目录、命令、定位文件及钥匙串条目。
+- **卸载**：`speakmore uninstall` 停止 Speakmore，删除整个目录、命令、定位文件及钥匙串条目。
 - **Windows 卸载**：另删除 Path 条目、开始菜单快捷方式与开机自启项。
 - **保留数据卸载**：附加 `--keep-data`，保留设置、密钥、历史记录、录音与词典。
 - **仅安装 App 时卸载**：从菜单栏退出后，将其移至废纸篓。
@@ -700,4 +700,4 @@ flowchart LR
 - [MIT](LICENSE)。
 - `.claude/skills/` 下的文件来自 [REA](https://github.com/morluto/rea)，适用其自身的 MIT 许可。
 - 首次引导演示里的三张头像（`src/renderer/onboarding/avatars/`）是免费商用的图库照片：[Pexels 7705905](https://www.pexels.com/photo/7705905/)（ShotPot）、[Pexels 3936894](https://www.pexels.com/photo/3936894/)（Татьяна Танатова）、[Unsplash 0-LBoX_pAiA](https://unsplash.com/photos/0-LBoX_pAiA)（Adi Probo），分别适用 Pexels 和 Unsplash 的许可。
-- 名称致敬 Typeless。SpeakMore 依据逆向分析笔记独立实现，与 Typeless 无隶属关系。
+- 名称致敬 Typeless。Speakmore 依据逆向分析笔记独立实现，与 Typeless 无隶属关系。

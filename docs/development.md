@@ -89,7 +89,7 @@ node scripts/dev/replay.mjs 块1.ogg 块2.ogg                         # 把现�
 | `src/usage/` | 用量报表（今天、本月、累计、按型号）、首页的统计（字数、语速、连续天数、热力图）和数字的写法，命令和主窗口共用；`estimate.mjs` 估推荐组合的月成本 |
 | `native/` | 按绑定表匹配热键、录键、贴字、说话时截住取消键和悬浮条上点击的小程序：`mac/` 是 Swift（纯逻辑和入口分开，`tests/` 直接用 `swiftc` 编出来跑），`windows/` 是 Go（只用标准库，在 Mac 上交叉编译）；`fixtures/hotkeys/` 是两边共用的按键轨迹样例 |
 | `src/hotkeys/` | 快捷键：动作目录 `actions.mjs`（有哪些动作、默认组合，别处都按它生成）、键表、组合的写法、哪些组合不让绑、录键的定稿规则、下发前的校验 |
-| `assets/` | 图标：`icon.svg` 是那方印，`tray.svg` 是菜单栏上的五道；`.icns`、Windows 用的 `icon.ico` 和 `trayTemplate*.png` 由 `scripts/build/make-icon.sh` 从它们生成 |
+| `assets/` | 图标：`icon.svg` 是折成 S 的丝带，`tray.svg` 是它在菜单栏上的单色版；`.icns`、Windows 用的 `icon.ico` 和 `trayTemplate*.png` 由 `scripts/build/make-icon.sh` 从它们生成 |
 | `src/storage/` | 家目录里的东西：放在哪（`paths.mjs`、定位文件 `location.mjs`）、设置、历史库、词典、旧数据的迁移。命令和后台应用共用 |
 | `src/move/` | 搬家：检查新位置（`target.mjs`）、试盘（`probe.mjs`）、只拷我们的（`copy.mjs`）、交给安装脚本换家（`installer.mjs`）、整个流程和断在半路的收拾（`index.mjs`）。命令行 `speakmore move` 和 App 的"存储位置"只调这里 |
 | `src/vocabulary/` | 词典：词怎么规整、导入怎么解析，各模型收词的三种做法和挑词（`fitTerms`） |
