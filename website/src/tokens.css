@@ -21,7 +21,7 @@
     "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, "Cascadia Mono", Consolas, monospace;
 
-  /* 颜色从 App 的图标那方印来：靛青的印底、朱砂和赭石两道、浅色的刻痕（assets/icon.svg）。
+  /* 颜色从 App 早先的图标那方印来：靛青的印底、朱砂和赭石两道、浅色的刻痕（图标已换成丝带，配色未改）。
      大块的底色都是纯色、不铺渐变光晕：跟着系统深浅变，隐私一段固定是近黑（.tone-ink 在下面重新给一遍颜色）。
      用 OKLCH，浅色的底往靛青偏一点点，不往暖色偏。 */
   --color-canvas: oklch(0.99 0.002 255);

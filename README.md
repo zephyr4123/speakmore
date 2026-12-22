@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/icon.svg" width="112" height="112" alt="Speakmore 图标：靛青底印章，刻五道声波" />
+  <img src="assets/icon.svg" width="112" height="112" alt="Speakmore 图标：一条丝带折成字母 S" />
 </p>
 
 <h1 align="center">Speakmore</h1>

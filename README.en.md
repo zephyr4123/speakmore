@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/icon.svg" width="112" height="112" alt="Speakmore icon: an indigo seal carved with five sound bars" />
+  <img src="assets/icon.svg" width="112" height="112" alt="Speakmore icon: a ribbon folded into the letter S" />
 </p>
 
 <h1 align="center">Speakmore</h1>
