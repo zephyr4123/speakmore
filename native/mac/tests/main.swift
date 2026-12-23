@@ -3,6 +3,7 @@
 //   swiftc native/mac/<除 main.swift 以外的>.swift native/mac/tests/*.swift -o <临时文件> && <临时文件> native/fixtures/hotkeys/mac
 // 共用的按键轨迹样例写法见 native/fixtures/hotkeys/README.md。
 
+import AppKit
 import Foundation
 
 var failures: [String] = []
@@ -443,6 +444,34 @@ func testSerialJobs() {
     check(log.count == 3, "第一件又说一次做完，不算第三件做完，第四件等着：\(log)")
 }
 
+/// 贴字收尾（Paste.swift）：目标应用读过剪贴板才还原；没来读（焦点不在输入框里）就把文字正式留在剪贴板里
+func testPaste() {
+    let provider = LazyTextProvider("长语音整理后的文字")
+    check(!provider.consumed, "还没人来读剪贴板时 consumed 为 false")
+    let item = NSPasteboardItem()
+    provider.pasteboard(nil, item: item, provideDataForType: .string)
+    check(provider.consumed, "目标应用读过剪贴板后 consumed 为 true")
+    check(item.string(forType: .string) == "长语音整理后的文字", "按需写入的文字一致")
+
+    check(settlePaste(consumed: true, clipboardUnchanged: true) == .restore,
+          "贴进去了、剪贴板没被别人改过：还原旧剪贴板")
+    check(settlePaste(consumed: true, clipboardUnchanged: false) == .leave,
+          "贴进去了、其间用户又复制了新东西：不盖掉新的")
+    check(settlePaste(consumed: false, clipboardUnchanged: true) == .keepText,
+          "没人来读剪贴板：把文字正式留在剪贴板里")
+    check(settlePaste(consumed: false, clipboardUnchanged: false) == .keepText,
+          "没人来读剪贴板、剪贴板序号变过：仍把文字留在剪贴板里，不丢字")
+
+    check((pastedEvent(id: 1, ok: true) as NSDictionary)
+        == ["event": "pasted", "id": 1, "ok": true], "贴成回执不带 reason")
+    check((pastedEvent(id: 2, ok: false) as NSDictionary)
+        == ["event": "pasted", "id": 2, "ok": false, "reason": "no_target"], "没贴进去且已留剪贴板：默认 reason 是 no_target")
+    check((pastedEvent(id: 3, ok: false, reason: "not_trusted", wroteClipboard: true) as NSDictionary)
+        == ["event": "pasted", "id": 3, "ok": false, "reason": "not_trusted"], "没权限且已留剪贴板：保留原 reason")
+    check((pastedEvent(id: 4, ok: false, reason: "not_trusted", wroteClipboard: false) as NSDictionary)
+        == ["event": "pasted", "id": 4, "ok": false, "reason": "clipboard"], "连剪贴板都没写进：reason 统一改成 clipboard，交给主进程兜底")
+}
+
 guard CommandLine.arguments.count == 2 else {
     FileHandle.standardError.write("用法：<测试程序> <样例目录 native/fixtures/hotkeys/mac>\n".data(using: .utf8)!)
     exit(2)
@@ -454,6 +483,7 @@ testRecorder()
 testProbe()
 testSelection()
 testSerialJobs()
+testPaste()
 
 for failure in failures { print("✖ \(failure)") }
 print("Swift：\(passed) 条过，\(failures.count) 条没过")

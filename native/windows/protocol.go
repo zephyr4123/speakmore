@@ -6,7 +6,7 @@
 //	          {"event":"binding","id":"dictate#0","down":true}               绑定按下 / 松开（down 为 false）
 //	          {"event":"interrupted","id":"dictate#0"}                       按着时又按了组合外的键；之后不报它的松开
 //	          {"event":"interrupted","id":"dictate#0","to":"x#0"}            升级成了另一个绑定，紧接着报 x#0 的按下
-//	          {"event":"pasted","id":1,"ok":true}     ok 为 false 时文字留在剪贴板里，reason 说为什么
+//	          {"event":"pasted","id":1,"ok":true}     ok 为 false 时带 reason（no_target / elevated / send_input / clipboard），除 clipboard 外文字已留在剪贴板里
 //	          {"event":"click","id":"cancel"}            截着时点了某一块；capture 带 outside 时块外的按下报 {"event":"click","id":"outside"}
 //	          {"event":"selection","id":7,"text":"…","rect":{"x":10,"y":20,"width":300,"height":40},"via":"uia","ms":35}
 //	                                                  selection 的答复，一定回一条（selection_windows.go）：rect 是选区的外接矩形（物理像素），
@@ -320,6 +320,36 @@ func probeResult(id int, registered bool, lastError uint32) []event {
 }
 
 func noConflict(id int) event { return event{"event": "probed", "id": id, "conflict": false} }
+
+type pasteClipboardAction int8
+
+const (
+	pasteRestore pasteClipboardAction = iota
+	pasteKeepText
+	pasteLeave
+)
+
+// 过了等待期以后剪贴板怎么收尾：目标应用调过 GetClipboardData（consumed）说明贴进去了，
+// 剪贴板还归我们、之前也存下了旧内容就还原；没人来读（焦点不在输入框里）就把文字正式留在剪贴板里
+func settlePaste(consumed, owned, restorable bool) pasteClipboardAction {
+	if !consumed || (owned && !restorable) {
+		return pasteKeepText
+	}
+	if !owned {
+		return pasteLeave
+	}
+	return pasteRestore
+}
+
+func pastedEvent(id int, ok bool, reason string, wroteClipboard bool) event {
+	if ok {
+		return event{"event": "pasted", "id": id, "ok": true}
+	}
+	if !wroteClipboard {
+		reason = "clipboard"
+	}
+	return event{"event": "pasted", "id": id, "ok": false, "reason": reason}
+}
 
 // 一行要交给父进程的事件
 type event map[string]any

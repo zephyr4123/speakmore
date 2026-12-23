@@ -386,3 +386,37 @@ func TestSelectionNeedsAnIntegerID(t *testing.T) {
 		}
 	}
 }
+
+// 贴字收尾：目标应用调了 GetClipboardData（consumed）才还原旧剪贴板；没人来读就把这次的文字正式留在剪贴板里
+func TestSettlePasteRestoresWhenConsumedAndKeepsTextWhenIgnored(t *testing.T) {
+	cases := []struct {
+		name                        string
+		consumed, owned, restorable bool
+		want                        pasteClipboardAction
+	}{
+		{"贴进去了、剪贴板还归我们、之前存下了", true, true, true, pasteRestore},
+		{"贴进去了、之前没存下旧剪贴板：留着正式文字", true, true, false, pasteKeepText},
+		{"贴进去了、其间别的程序改了剪贴板：不盖掉新的", true, false, true, pasteLeave},
+		{"没人来读剪贴板：文字正式留在剪贴板里", false, true, true, pasteKeepText},
+		{"没人来读、其间剪贴板易主：仍把文字留在剪贴板里", false, false, true, pasteKeepText},
+		{"没人来读、之前也没存下：文字留在剪贴板里", false, true, false, pasteKeepText},
+	}
+	for _, c := range cases {
+		if got := settlePaste(c.consumed, c.owned, c.restorable); got != c.want {
+			t.Errorf("%s：得到 %+v，应为 %+v", c.name, got, c.want)
+		}
+	}
+
+	if got, want := pastedEvent(1, true, "no_target", true), (event{"event": "pasted", "id": 1, "ok": true}); !reflect.DeepEqual(got, want) {
+		t.Fatalf("贴成：%#v", got)
+	}
+	if got, want := pastedEvent(2, false, "no_target", true), (event{"event": "pasted", "id": 2, "ok": false, "reason": "no_target"}); !reflect.DeepEqual(got, want) {
+		t.Fatalf("没人读：%#v", got)
+	}
+	if got, want := pastedEvent(3, false, "elevated", true), (event{"event": "pasted", "id": 3, "ok": false, "reason": "elevated"}); !reflect.DeepEqual(got, want) {
+		t.Fatalf("管理员窗口：%#v", got)
+	}
+	if got, want := pastedEvent(4, false, "elevated", false), (event{"event": "pasted", "id": 4, "ok": false, "reason": "clipboard"}); !reflect.DeepEqual(got, want) {
+		t.Fatalf("写剪贴板失败：%#v", got)
+	}
+}

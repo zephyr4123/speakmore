@@ -19,7 +19,8 @@
 //                                         selection 的答复（Selection.swift）：前台应用里选中的字、在屏幕上的位置（没有就不带）；
 //                                         via 是 ax（辅助功能）或 copy（模拟 ⌘C）。text 为空时带 reason：
 //                                         none 没选中 / not_trusted 没有辅助功能权限 / failed
-//             {"event":"pasted","id":1,"ok":true}                    贴完了；ok 为 false 时文字留在剪贴板里
+//             {"event":"pasted","id":1,"ok":true}                    贴完了；ok 为 false 时带 reason（no_target 没人接走粘贴 /
+//                                                                     not_trusted 没有辅助功能权限 / clipboard 没写进剪贴板），前两种文字已留在剪贴板里
 //             {"event":"permissions","listen":true,"trusted":false,"capture":false}
 //                                         运行中两项权限变了（只有 Mac 有）：没了的那项的 tap 已经作废，紧跟着按新的权限重报 bound
 //             {"event":"secure_input","on":true,"unavailable":["dictate#1"]}

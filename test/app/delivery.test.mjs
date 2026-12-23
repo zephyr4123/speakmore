@@ -22,6 +22,7 @@ function setup(paste = async () => ({ ok: true, reason: null })) {
   const rows = [];
   const pasted = [];
   const clipboard = [];
+  const warnings = [];
   const delivery = createDelivery({
     recordingsDir: join(dir, "Recordings"),
     history: { add: (row) => rows.push(row) },
@@ -30,10 +31,10 @@ function setup(paste = async () => ({ ok: true, reason: null })) {
       return paste(text);
     },
     writeClipboard: (text) => clipboard.push(text),
-    log: { warn() {}, error() {} },
+    log: { warn: (event, fields) => warnings.push({ event, ...fields }), error() {} },
     now: () => new Date("2026-10-13T08:00:00.000Z"),
   });
-  return { delivery, rows, pasted, clipboard };
+  return { delivery, rows, pasted, clipboard, warnings };
 }
 
 const payload = (overrides = {}) => ({
@@ -104,6 +105,17 @@ test("Windows 上模拟按键没成（send_input）：文字已在剪贴板里�
   const { notice } = await delivery.completed(payload());
   assert.equal(win.text(notice), "没能自动粘贴：文字已复制，按 Ctrl+V 粘贴");
   assert.deepEqual(clipboard, []);
+});
+
+test("没有应用接走粘贴（no_target，焦点不在输入框里）：小帮手已把文字留在剪贴板，提示自己粘贴并记警告", async () => {
+  const win = createTranslator("zh-CN", "win32");
+  const { delivery, rows, clipboard, warnings } = setup(async () => ({ ok: false, reason: "no_target" }));
+  const { notice } = await delivery.completed(payload());
+  assert.equal(zh.text(notice), "没能自动粘贴：文字已复制，按 ⌘V 粘贴");
+  assert.equal(win.text(notice), "没能自动粘贴：文字已复制，按 Ctrl+V 粘贴");
+  assert.deepEqual(clipboard, []);
+  assert.equal(rows.length, 1);
+  assert.deepEqual(warnings, [{ event: "paste_not_permitted", audio_id: AUDIO_ID, reason: "no_target" }]);
 });
 
 test("粘贴出错：文字放进剪贴板，历史照样记上", async () => {
