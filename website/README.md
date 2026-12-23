@@ -1,4 +1,4 @@
-# SpeakMore 官网
+# Speakmore 官网
 
 `speakmore.zephyrxiang.com` 的源码：一个单页的静态站，React 19 + Tailwind CSS v4 + Vite，中英双语。
 

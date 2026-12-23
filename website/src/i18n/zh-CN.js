@@ -3,7 +3,7 @@
 
 export default {
   meta: {
-    title: "SpeakMore — 口述成文，划词即译",
+    title: "Speakmore — 口述成文，划词即译",
     description:
       "语音输入、语音翻译、划词翻译，各由一个快捷键唤起。开源免费，支持 Mac 与 Windows；模型、识别方式与费用自选。",
   },
@@ -15,14 +15,14 @@ export default {
     privacy: "隐私",
     developers: "开发者",
     download: "下载",
-    github: "SpeakMore 的 GitHub 仓库",
-    home: "SpeakMore 首页",
+    github: "Speakmore 的 GitHub 仓库",
+    home: "Speakmore 首页",
   },
   hero: {
     title: "口述成文，划词即译",
     // 手机上不在「Windows／上的」之间折：那里用不换行的空格，{wbr} 是可以折的地方（Hero.jsx 换成 <wbr>）
     lead: "Mac 与 Windows\u00a0上的{wbr}语音输入与翻译，开源免费",
-    shotAlt: "SpeakMore 主窗口首页：三项功能的快捷键、字数、省时、语速与每日热力图，右上角为当前识别方式",
+    shotAlt: "Speakmore 主窗口首页：三项功能的快捷键、字数、省时、语速与每日热力图，右上角为当前识别方式",
     barAlt: "口述时的悬浮条：左侧取消，中间为随语音起伏的声波，右侧完成",
   },
   // 快捷键的写法：Mac 和 Windows 的右侧那个键名字不同，按访客的系统显示

@@ -1,7 +1,7 @@
 {
   "name": "speakmore-website",
   "private": true,
-  "description": "SpeakMore 官网：React + Tailwind CSS v4 的单页静态站，中英双语",
+  "description": "Speakmore 官网：React + Tailwind CSS v4 的单页静态站，中英双语",
   "license": "MIT",
   "type": "module",
   "scripts": {

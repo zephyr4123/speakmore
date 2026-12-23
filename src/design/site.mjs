@@ -161,7 +161,8 @@ export const SITE_THEME = [
   },
   {
     comment: `阴影：line 一圈细线 · inset-line 往里的一圈细线 · underline 底下一道细线 · key 键帽（细线加底边）
-     card 浮起的卡片 · window 截图的窗口 · bar-edge、bar 演示的悬浮条（照 App 的悬浮条）· drop-shadow-float 首屏图标`,
+     card 浮起的卡片 · window 截图的窗口 · bar-edge、bar 演示的悬浮条（照 App 的悬浮条）· drop-shadow-float 首屏的悬浮条
+     drop-shadow-icon、icon-sm App 图标：米白底，在近白的页面上靠投影现出轮廓`,
     tokens: [
       ["shadow-line", "0 0 0 1px var(--color-line)"],
       ["shadow-inset-line", "inset 0 0 0 1px var(--color-line)"],
@@ -172,6 +173,8 @@ export const SITE_THEME = [
       ["shadow-bar-edge", "0 0 0 1px var(--color-bar-edge)"],
       ["shadow-bar", `0 0 0 1px var(--color-bar-edge), ${BAR_DROP}`],
       ["drop-shadow-float", "0 14px 24px oklch(0 0 0 / 0.28)"],
+      ["drop-shadow-icon", "0 3px 10px oklch(0.4 0.06 280 / 0.24)"],
+      ["drop-shadow-icon-sm", "0 1px 2px oklch(0.4 0.06 280 / 0.28)"],
     ],
   },
   {

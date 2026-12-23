@@ -12,7 +12,7 @@ export function Download() {
   return (
     <section id="download" className="bg-canvas text-ink" aria-labelledby="download-title">
       <div className="mx-auto flex max-w-6xl flex-col items-center px-5 pt-section text-center sm:px-8">
-        <img src={seal} alt="" width="80" height="80" className="reveal size-20" />
+        <img src={seal} alt="" width="80" height="80" className="reveal size-20 drop-shadow-icon" />
         <h2 id="download-title" className="display reveal mt-8 text-closing">
           <Lines text={m.download.title} />
         </h2>
@@ -36,8 +36,8 @@ export function Download() {
 
       <footer className="mx-auto mt-flow-8 flex max-w-6xl flex-col items-center justify-between gap-4 border-t border-line px-5 py-8 text-fine text-ink-2 sm:flex-row sm:px-8">
         <p className="flex items-center gap-2">
-          <img src={seal} alt="" width="16" height="16" className="size-4" />
-          SpeakMore {links.version}
+          <img src={seal} alt="" width="16" height="16" className="size-4 drop-shadow-icon-sm" />
+          Speakmore {links.version}
         </p>
         <p className="flex items-center gap-5">
           <a href={links.license} className="hover:text-ink">
