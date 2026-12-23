@@ -129,7 +129,7 @@ export function startHelper(command, { args = [], onEvent, log }) {
     },
     /**
      * 把文字贴进当前输入框。
-     * @returns {Promise<{ ok: boolean, reason: string | null }>} ok 为 false 时文字留在剪贴板里
+     * @returns {Promise<{ ok: boolean, reason: string | null }>} ok 为 false 时除 reason === "clipboard" 外文字已留在剪贴板里
      */
     paste(text) {
       if (exited || stopping) return Promise.reject(new Error("原生小帮手没有在运行"));

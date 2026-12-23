@@ -34,6 +34,10 @@ type clipboard struct {
 	owner uintptr
 	// 剪贴板管理工具、系统的"剪贴板历史"和云同步认的约定：带这些格式的内容是临时的，不要记、不要传
 	exclude, history, cloud uint32
+	// 延迟交出的文字（SetClipboardData 传 0）：只有目标应用响应粘贴调 GetClipboardData 时系统才发 WM_RENDERFORMAT
+	pending  []byte
+	consumed bool
+	owned    bool
 }
 
 func newClipboard(owner uintptr) *clipboard {
@@ -49,13 +53,19 @@ func newClipboard(owner uintptr) *clipboard {
 	}
 }
 
-// 打开剪贴板。别的程序正开着它时会失败，等几下再试；不能久等：同一个线程还要处理键盘钩子
+// 打开剪贴板。别的程序正开着它（比如正调 GetClipboardData 等我们的 WM_RENDERFORMAT）时会失败：
+// 先派发一次跨线程同步消息让对方拿完数据释放锁，再等几下重试；不能久等，同一个线程还要处理键盘钩子
 func (c *clipboard) open() error {
 	for attempt := 0; attempt < 10; attempt++ {
+		pumpSentMessages()
 		if ok, _, _ := procOpenClipboard.Call(c.owner); ok != 0 {
 			return nil
 		}
 		time.Sleep(10 * time.Millisecond)
+	}
+	pumpSentMessages()
+	if ok, _, _ := procOpenClipboard.Call(c.owner); ok != 0 {
+		return nil
 	}
 	return errors.New("剪贴板被别的程序占着")
 }
@@ -132,6 +142,12 @@ func (c *clipboard) restore(entries []clipboardEntry) error {
 		return err
 	}
 	defer c.close()
+	return c.restoreOpen(entries)
+}
+
+func (c *clipboard) restoreOpen(entries []clipboardEntry) error {
+	c.pending = nil
+	c.owned = false
 	procEmptyClipboard.Call()
 	restored := 0
 	for _, entry := range entries {
@@ -154,23 +170,109 @@ func utf16Bytes(text string) []byte {
 	return unsafe.Slice((*byte)(unsafe.Pointer(&units[0])), len(units)*2)
 }
 
-// 写入文字。transient：标上"临时的"，剪贴板历史、云同步、剪贴板管理工具都不记它（贴完马上就还回去了）
-func (c *clipboard) writeText(text string, transient bool) error {
+// 写入普通文字（不带临时标记，留在剪贴板和剪贴板历史里供用户自己粘贴）
+func (c *clipboard) writeText(text string) error {
 	if err := c.open(); err != nil {
 		return err
 	}
 	defer c.close()
-	procEmptyClipboard.Call()
+	return c.writeTextOpen(text)
+}
+
+func (c *clipboard) writeTextOpen(text string) error {
+	c.pending = nil
+	c.owned = false
+	if ok, _, _ := procEmptyClipboard.Call(); ok == 0 {
+		return errors.New("写不进剪贴板")
+	}
 	if !c.put(cfUnicodeText, utf16Bytes(text)) {
 		return errors.New("写不进剪贴板")
 	}
-	if transient {
-		zero := []byte{0, 0, 0, 0}
-		c.put(c.exclude, zero)
-		c.put(c.history, zero)
-		c.put(c.cloud, zero)
-	}
 	return nil
+}
+
+// 贴字等待期结束后的收尾：先拿剪贴板锁（open 期间会顺带放行刚好撞在边界上的 WM_RENDERFORMAT），
+// 持锁期间没有别的进程能再改 consumed 或 owned，按最终状态就地还原或留字
+func (c *clipboard) settle(saved []clipboardEntry, restorable bool, text string) (consumed, wrote bool, err error) {
+	pumpSentMessages()
+	if c.consumed && !c.owned {
+		return true, true, nil
+	}
+	if openErr := c.open(); openErr != nil {
+		return c.consumed, c.consumed, openErr
+	}
+	defer c.close()
+	consumed = c.consumed
+	switch settlePaste(consumed, c.owned, restorable) {
+	case pasteRestore:
+		return consumed, true, c.restoreOpen(saved)
+	case pasteKeepText:
+		writeErr := c.writeTextOpen(text)
+		return consumed, writeErr == nil, writeErr
+	default:
+		return consumed, true, nil
+	}
+}
+
+// 按需写入临时文字：先在剪贴板里占下 CF_UNICODETEXT 的空位（延迟渲染）并标成临时内容。
+// EmptyClipboard 会向旧主人发 WM_DESTROYCLIPBOARD（旧主人就是自己时同步走完 lostOwnership），所以 pending 放在它后面赋值
+func (c *clipboard) writeLazyTransientText(text string) error {
+	if err := c.open(); err != nil {
+		return err
+	}
+	defer c.close()
+	if ok, _, _ := procEmptyClipboard.Call(); ok == 0 {
+		return errors.New("写不进剪贴板")
+	}
+	// 延迟渲染传 hMem = 0 时内核成功也返回 0，不能单看 ret == 0；要结合 GetLastError（Go 调用前已清零）和格式是否已在剪贴板里判断
+	ret, _, lastErr := procSetClipboardData.Call(uintptr(cfUnicodeText), 0)
+	if errno, _ := lastErr.(syscall.Errno); ret == 0 && errno != 0 {
+		return errors.New("写不进剪贴板")
+	}
+	if !c.hasFormat(cfUnicodeText) {
+		return errors.New("写不进剪贴板")
+	}
+	c.pending = utf16Bytes(text)
+	c.consumed = false
+	c.owned = true
+	zero := []byte{0, 0, 0, 0}
+	c.put(c.exclude, zero)
+	c.put(c.history, zero)
+	c.put(c.cloud, zero)
+	return nil
+}
+
+// WM_RENDERFORMAT：剪贴板已经由系统替读的那一方打开，只调 SetClipboardData，不能再 OpenClipboard 或 EmptyClipboard
+func (c *clipboard) renderFormat(format uint32) {
+	if format != cfUnicodeText || c.pending == nil {
+		return
+	}
+	if c.put(cfUnicodeText, c.pending) {
+		c.pending = nil
+		c.consumed = true
+	}
+}
+
+// WM_RENDERALLFORMATS：窗口销毁前系统还没打开剪贴板；仍归我们管时把字补进去，免得退出后剪贴板里留空壳
+func (c *clipboard) renderAllFormats() {
+	if c.pending == nil || !c.owned {
+		return
+	}
+	data := c.pending
+	c.pending = nil
+	if err := c.open(); err != nil {
+		return
+	}
+	defer c.close()
+	if owner, _, _ := procGetClipboardOwner.Call(); owner == c.owner {
+		c.put(cfUnicodeText, data)
+	}
+}
+
+// WM_DESTROYCLIPBOARD：别的程序（或我们自己下次 EmptyClipboard）接管了剪贴板
+func (c *clipboard) lostOwnership() {
+	c.pending = nil
+	c.owned = false
 }
 
 // 读出剪贴板里的文字（自检、取选区的模拟复制用）。没有文字格式是空的、err 是 nil；打不开、锁不住是 err

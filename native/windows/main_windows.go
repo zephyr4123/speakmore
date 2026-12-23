@@ -304,7 +304,7 @@ func probe(id int, combo binding) []event {
 	return events
 }
 
-// 存剪贴板 → 写入文字 → 模拟 Ctrl+V → 等一会儿 → 还原剪贴板。只有粘贴这一条路，同 macOS 版。
+// 存剪贴板 → 写入延迟提供的文字 → 模拟 Ctrl+V → 等一会儿 → 有人读过就还原剪贴板，没人读就正式留进剪贴板。
 // 排在剪贴板的活里（clipboardJobs）：等的那一会儿也占着，取选区的模拟复制插不进来
 func paste(id int, text string) {
 	var finish func()
@@ -316,40 +316,51 @@ func paste(id int, text string) {
 	onUIThreadWait(finish)
 }
 
-// 贴字的前半段（钩子线程上）：发了 Ctrl+V 的交回后半段（还原、报 pasted），没发出去的当场报完、交回 nil
+func writePlainText(text string) bool {
+	if err := board.writeText(text); err != nil {
+		emit(event{"event": "error", "message": err.Error()})
+		return false
+	}
+	return true
+}
+
+// 贴字的前半段（钩子线程上）：发了 Ctrl+V 的交回后半段（按有没有被读走收尾、报 pasted），没发出去的当场报完、交回 nil
 func startPaste(id int, text string) func() {
+	if foreground, _, _ := procGetForegroundWindow.Call(); foreground == 0 {
+		emit(pastedEvent(id, false, "no_target", writePlainText(text)))
+		return nil
+	}
 	if foregroundBlocksInput() {
 		// 系统不让模拟的按键进管理员窗口，而且不报错。把文字留在剪贴板里，让用户自己按 Ctrl+V
-		if err := board.writeText(text, false); err != nil {
-			emit(event{"event": "error", "message": err.Error()})
-		}
-		emit(event{"event": "pasted", "id": id, "ok": false, "reason": "elevated"})
+		emit(pastedEvent(id, false, "elevated", writePlainText(text)))
 		return nil
 	}
 	saved, err := board.snapshot()
 	restorable := err == nil
 	if !restorable {
-		// 存不下原来的内容就还原不了：这次的字不标成临时的，留在剪贴板和剪贴板历史（Win+V）里，
+		// 存不下原来的内容就还原不了：这次的字最后不标成临时的，留在剪贴板和剪贴板历史（Win+V）里，
 		// 用户原来复制的那份在剪贴板历史里也还找得到
 		emit(event{"event": "error", "message": "存不下剪贴板，贴完不还原：" + err.Error()})
 	}
-	if err := board.writeText(text, restorable); err != nil {
+	if err := board.writeLazyTransientText(text); err != nil {
 		emit(event{"event": "error", "message": err.Error()})
-		emit(event{"event": "pasted", "id": id, "ok": false, "reason": "clipboard"})
+		emit(pastedEvent(id, false, "clipboard", false))
 		return nil
 	}
 	if !sendKeys([]uint16{vkControl, vkV, vkV, vkControl}, []bool{true, true, false, false}) {
-		// 文字已经在剪贴板里了：不还原，让用户自己按
-		emit(event{"event": "pasted", "id": id, "ok": false, "reason": "send_input"})
+		emit(pastedEvent(id, false, "send_input", writePlainText(text)))
 		return nil
 	}
 	return func() {
-		if restorable {
-			if err := board.restore(saved); err != nil {
-				emit(event{"event": "error", "message": "还原不了剪贴板：" + err.Error()})
+		consumed, wrote, settleErr := board.settle(saved, restorable, text)
+		if settleErr != nil {
+			prefix := ""
+			if consumed && wrote {
+				prefix = "还原不了剪贴板："
 			}
+			emit(event{"event": "error", "message": prefix + settleErr.Error()})
 		}
-		emit(event{"event": "pasted", "id": id, "ok": true})
+		emit(pastedEvent(id, consumed, "no_target", wrote))
 	}
 }
 
@@ -448,6 +459,21 @@ func windowProc(hwnd, message, wParam, lParam uintptr) uintptr {
 			relisten("unlock")
 		}
 		return 0
+	case wmRenderFormat:
+		if board != nil {
+			board.renderFormat(uint32(wParam))
+		}
+		return 0
+	case wmRenderAllFormats:
+		if board != nil {
+			board.renderAllFormats()
+		}
+		return 0
+	case wmDestroyClipboard:
+		if board != nil {
+			board.lostOwnership()
+		}
+		return 0
 	}
 	result, _, _ := procDefWindowProcW.Call(hwnd, message, wParam, lParam)
 	return result
@@ -463,7 +489,7 @@ func createMessageWindow() uintptr {
 	return hwnd
 }
 
-// 自检（不发按键）：剪贴板能写进去、带上了"临时"标记、还原之后和原来一模一样
+// 自检（不发按键）：剪贴板能按需写进去、带上了"临时"标记、读的时候才给内容、还原之后和原来一模一样
 func selfTest() bool {
 	before, err := board.snapshot()
 	if err != nil {
@@ -471,10 +497,10 @@ func selfTest() bool {
 		return false
 	}
 	const probe = "speakmore 自检"
-	wrote := board.writeText(probe, true) == nil
+	wrote := board.writeLazyTransientText(probe) == nil
+	markedTransient := wrote && board.hasFormat(board.exclude) && !board.consumed
 	text, readErr := board.readText()
-	wroteText := wrote && readErr == nil && text == probe
-	markedTransient := wrote && board.hasFormat(board.exclude)
+	wroteText := wrote && readErr == nil && text == probe && board.consumed
 	restored := board.restore(before) == nil
 	after, _ := board.snapshot()
 	same := restored && sameEntries(before, after)
@@ -568,6 +594,18 @@ func main() {
 		}
 		if err := scanner.Err(); err != nil {
 			emit(event{"event": "error", "message": "读标准输入出错：" + err.Error()})
+		}
+		// 退出前如果还有没被读走的延迟文字，补写成实体内容，免得 os.Exit 绕过窗口销毁在剪贴板里留空壳
+		flushed := make(chan struct{})
+		onUIThread(func() {
+			if board != nil {
+				board.renderAllFormats()
+			}
+			close(flushed)
+		})
+		select {
+		case <-flushed:
+		case <-time.After(200 * time.Millisecond):
 		}
 		exit(0)
 	}()

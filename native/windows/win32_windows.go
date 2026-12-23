@@ -18,6 +18,7 @@ var (
 	procUnhookWindowsHookEx               = user32.NewProc("UnhookWindowsHookEx")
 	procCallNextHookEx                    = user32.NewProc("CallNextHookEx")
 	procGetMessageW                       = user32.NewProc("GetMessageW")
+	procPeekMessageW                      = user32.NewProc("PeekMessageW")
 	procTranslateMessage                  = user32.NewProc("TranslateMessage")
 	procDispatchMessageW                  = user32.NewProc("DispatchMessageW")
 	procPostMessageW                      = user32.NewProc("PostMessageW")
@@ -29,6 +30,7 @@ var (
 	procOpenClipboard                     = user32.NewProc("OpenClipboard")
 	procCloseClipboard                    = user32.NewProc("CloseClipboard")
 	procEmptyClipboard                    = user32.NewProc("EmptyClipboard")
+	procGetClipboardOwner                 = user32.NewProc("GetClipboardOwner")
 	procEnumClipboardFormats              = user32.NewProc("EnumClipboardFormats")
 	procGetClipboardData                  = user32.NewProc("GetClipboardData")
 	procSetClipboardData                  = user32.NewProc("SetClipboardData")
@@ -71,7 +73,14 @@ const (
 	wmSysKeyUp    = 0x0105
 	wmLButtonDown = 0x0201
 	wmLButtonUp   = 0x0202
-	wmApp         = 0x8000
+	// 延迟渲染剪贴板（SetClipboardData 传 0）：目标应用读数据时收 WM_RENDERFORMAT，别的程序清空剪贴板时收 WM_DESTROYCLIPBOARD
+	wmRenderFormat     = 0x0305
+	wmRenderAllFormats = 0x0306
+	wmDestroyClipboard = 0x0307
+	wmApp              = 0x8000
+
+	pmNoRemove      = 0x0000
+	pmQsSendMessage = 0x00400000 // 只派发跨线程同步 SendMessage，不动消息队列里的 PostMessage
 
 	// 睡眠唤醒（RegisterSuspendResumeNotification 登记过的窗口才收得到：只收消息的窗口收不到广播）
 	wmPowerBroadcast         = 0x0218
@@ -185,6 +194,12 @@ func sendKeys(keys []uint16, downs []bool) bool {
 	}
 	sent, _, _ := procSendInput.Call(uintptr(len(inputs)), uintptr(unsafe.Pointer(&inputs[0])), unsafe.Sizeof(inputs[0]))
 	return int(sent) == len(inputs)
+}
+
+// 派发别的线程正在等回复的同步 SendMessage（如目标应用调 GetClipboardData 触发的 WM_RENDERFORMAT），不取走队列里的 PostMessage
+func pumpSentMessages() {
+	var m msg
+	procPeekMessageW.Call(uintptr(unsafe.Pointer(&m)), 0, 0, 0, pmNoRemove|pmQsSendMessage)
 }
 
 func utf16Ptr(text string) *uint16 {
