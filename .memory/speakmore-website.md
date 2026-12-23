@@ -42,3 +42,9 @@ metadata:
 - 设计取向写在 `website/PRODUCT.md`（register 是 brand）；用户的意见见 [[website-look]]。
 - 开发者一段终端里的命令和输出取自真实运行（命令行在隔离的 `SPEAKMORE_HOME` 里跑；Windows 单测那行是一次真实日志），CLI 的提示文案改了要跟着改。
 - 未查清：GitHub 的图片代理（camo，美西）第一次从这个 CDN 取图时，40 张里有 4 张拿到空的或 24 字节，换查询串重取就好；国内访问没见过。推测是 CDN 海外加速不稳，未验证；要根治得查 media 这个 CDN 的加速区域（云上改动，交给用户跑）。
+
+**2026-12-22 名称与图标换新：**
+- 对外名称统一为 Speakmore（仅首字母大写），图标改为丝带折成的 S；官网、README 及两处共用的截图均已更换。
+- App 尚未改名：界面、安装包与 `SpeakMore.app` 仍为旧名称。安装包文件名（`website/src/lib/site.js`）随发布产物，App 改名前不得改动。
+- 24 张截图（22 张主窗口、2 张引导首页）仅替换了左上角或正中的图标与名称，其余像素未动，并非重新截取。重新截图前须先改 `src/renderer/hub/hub.html`、`src/renderer/onboarding/onboarding.html` 中的名称，否则旧名称会回到图中。
+- 图标为米白底，在近白的页面上靠 `drop-shadow-icon` 投影现出轮廓；Tailwind 的 `drop-shadow-*` 只接受单层投影，写两层时整条 `filter` 失效。

@@ -24,8 +24,8 @@
 </p>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://media.speakmore.zephyrxiang.com/readme/home-dark.zh-CN.d9028b96.webp" />
-  <img src="https://media.speakmore.zephyrxiang.com/readme/home.zh-CN.c0962793.webp" alt="Speakmore 主窗口首页：标题为口述成文，划词即译，下方为三项功能的快捷键、字数、节省时间、语速与每日热力图，右上角为当前识别方式" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://media.speakmore.zephyrxiang.com/readme/home-dark.zh-CN.2f9423d7.webp" />
+  <img src="https://media.speakmore.zephyrxiang.com/readme/home.zh-CN.2f89fbf5.webp" alt="Speakmore 主窗口首页：标题为口述成文，划词即译，下方为三项功能的快捷键、字数、节省时间、语速与每日热力图，右上角为当前识别方式" />
 </picture>
 
 ## 三项功能
@@ -186,8 +186,8 @@ macOS 上读取选中的文字需要辅助功能权限，首次引导中一并�
 
 <table>
   <tr>
-    <td width="50%"><img src="https://media.speakmore.zephyrxiang.com/readme/history.zh-CN.203bf467.webp" alt="历史页：按语音输入、语音翻译、划词翻译筛选，翻译记录下方附原文" /></td>
-    <td width="50%"><img src="https://media.speakmore.zephyrxiang.com/readme/vocabulary.zh-CN.de555045.webp?v=2" alt="词典页：十二个专有名词与术语，可搜索、导入与新增，右上为支持词典的模型" /></td>
+    <td width="50%"><img src="https://media.speakmore.zephyrxiang.com/readme/history.zh-CN.938eceae.webp" alt="历史页：按语音输入、语音翻译、划词翻译筛选，翻译记录下方附原文" /></td>
+    <td width="50%"><img src="https://media.speakmore.zephyrxiang.com/readme/vocabulary.zh-CN.3ea044b4.webp?v=2" alt="词典页：十二个专有名词与术语，可搜索、导入与新增，右上为支持词典的模型" /></td>
   </tr>
   <tr>
     <td align="center"><sub>历史：三项功能的记录，翻译附原文</sub></td>
@@ -233,7 +233,7 @@ macOS 上读取选中的文字需要辅助功能权限，首次引导中一并�
 
 <table>
   <tr>
-    <td width="50%"><img src="https://media.speakmore.zephyrxiang.com/readme/onboarding-splash.zh-CN.28d905c3.webp" alt="引导开屏：图标、口号与开始按钮" /></td>
+    <td width="50%"><img src="https://media.speakmore.zephyrxiang.com/readme/onboarding-splash.zh-CN.c4e3071e.webp" alt="引导开屏：图标、口号与开始按钮" /></td>
     <td width="50%"><img src="https://media.speakmore.zephyrxiang.com/readme/onboarding-features.zh-CN.9a826ed3.webp" alt="引导第 1 步：功能演示，聊天窗口中的中文口述译为英文写入输入框" /></td>
   </tr>
   <tr>
@@ -250,7 +250,7 @@ macOS 上读取选中的文字需要辅助功能权限，首次引导中一并�
   </tr>
   <tr>
     <td><img src="https://media.speakmore.zephyrxiang.com/readme/onboarding-engine.zh-CN.7a650d16.webp" alt="引导第 4 步：汇总快捷键、权限与引擎的状态，下方为前往引擎" /></td>
-    <td><img src="https://media.speakmore.zephyrxiang.com/readme/presets.zh-CN.122550df.webp" alt="前往引擎后弹出推荐组合：四套完整配置，含月成本、检测与一键启用" /></td>
+    <td><img src="https://media.speakmore.zephyrxiang.com/readme/presets.zh-CN.fd80d5c1.webp" alt="前往引擎后弹出推荐组合：四套完整配置，含月成本、检测与一键启用" /></td>
   </tr>
   <tr>
     <td align="center"><sub><b>4</b> · 前往引擎</sub></td>
@@ -287,15 +287,15 @@ macOS 上读取选中的文字需要辅助功能权限，首次引导中一并�
 
 <table>
   <tr>
-    <td width="50%"><img src="https://media.speakmore.zephyrxiang.com/readme/polish.zh-CN.8ab3a077.webp" alt="引擎页：整理一步展开到 DeepSeek，详情中为渠道、价格与检测" /></td>
-    <td width="50%"><img src="https://media.speakmore.zephyrxiang.com/readme/engine-lookup.zh-CN.c4412e92.webp" alt="引擎页划词一段：厂商与型号两列，DeepSeek V4.1 Flash 正在使用" /></td>
+    <td width="50%"><img src="https://media.speakmore.zephyrxiang.com/readme/polish.zh-CN.4fb8169e.webp" alt="引擎页：整理一步展开到 DeepSeek，详情中为渠道、价格与检测" /></td>
+    <td width="50%"><img src="https://media.speakmore.zephyrxiang.com/readme/engine-lookup.zh-CN.248360ee.webp" alt="引擎页划词一段：厂商与型号两列，DeepSeek V4.1 Flash 正在使用" /></td>
   </tr>
   <tr>
     <td align="center"><sub>语音：整理模型详情</sub></td>
     <td align="center"><sub>划词：单独选择文字模型</sub></td>
   </tr>
   <tr>
-    <td colspan="2"><img src="https://media.speakmore.zephyrxiang.com/readme/keys.zh-CN.7852d682.webp?v=2" alt="密钥面板：八个平台的配置状态及各自可调用的模型数量" /></td>
+    <td colspan="2"><img src="https://media.speakmore.zephyrxiang.com/readme/keys.zh-CN.6f97ebef.webp?v=2" alt="密钥面板：八个平台的配置状态及各自可调用的模型数量" /></td>
   </tr>
   <tr>
     <td colspan="2" align="center"><sub>按平台管理密钥</sub></td>
@@ -318,8 +318,8 @@ macOS 上读取选中的文字需要辅助功能权限，首次引导中一并�
 
 <table>
   <tr>
-    <td width="50%"><img src="https://media.speakmore.zephyrxiang.com/readme/engine.zh-CN.4e7afcb4.webp" alt="引擎页：识别方式、步骤、厂商、型号排成一棵树，正在使用的一路以主题色标出" /></td>
-    <td width="50%"><img src="https://media.speakmore.zephyrxiang.com/readme/presets.zh-CN.122550df.webp" alt="推荐组合：四套完整配置，含月成本、检测与一键启用" /></td>
+    <td width="50%"><img src="https://media.speakmore.zephyrxiang.com/readme/engine.zh-CN.4d5c8666.webp" alt="引擎页：识别方式、步骤、厂商、型号排成一棵树，正在使用的一路以主题色标出" /></td>
+    <td width="50%"><img src="https://media.speakmore.zephyrxiang.com/readme/presets.zh-CN.fd80d5c1.webp" alt="推荐组合：四套完整配置，含月成本、检测与一键启用" /></td>
   </tr>
   <tr>
     <td align="center"><sub>在引擎页切换识别方式</sub></td>
@@ -358,7 +358,7 @@ macOS 上读取选中的文字需要辅助功能权限，首次引导中一并�
 
 <sub>单条耗时为 97 条真实口述的转文字耗时中位数；Windows 显卡为 RTX 4060 Ti。Vulkan 支持 NVIDIA、AMD 与 Intel 显卡。</sub>
 
-<img src="https://media.speakmore.zephyrxiang.com/readme/transcribe.zh-CN.dea35fd5.webp" alt="引擎页转文字一步：本机模型 Qwen3-ASR 0.6B 的中文与中英混合得分、每分钟音频耗时、内存与体积，绿色为同组最佳" />
+<img src="https://media.speakmore.zephyrxiang.com/readme/transcribe.zh-CN.3b0e4255.webp" alt="引擎页转文字一步：本机模型 Qwen3-ASR 0.6B 的中文与中英混合得分、每分钟音频耗时、内存与体积，绿色为同组最佳" />
 
 ## 🔒 隐私自由
 
@@ -392,7 +392,7 @@ macOS 上读取选中的文字需要辅助功能权限，首次引导中一并�
 
 <sub>语音输入按上文推荐组合的口径估算；语音翻译、划词翻译为实际调用的中位数（分别为 8 次、15 次），按官方价格计，美元按 6.71 折算。</sub>
 
-<img src="https://media.speakmore.zephyrxiang.com/readme/spend.zh-CN.054a0adb.webp" alt="首页花费卡：本月每天的花费柱状图与趋势线，下方为各模型的花费与占比" />
+<img src="https://media.speakmore.zephyrxiang.com/readme/spend.zh-CN.05370f5e.webp" alt="首页花费卡：本月每天的花费柱状图与趋势线，下方为各模型的花费与占比" />
 
 语音输入与 Typeless 各档套餐对比（重度使用，每日 100 次）：
 
