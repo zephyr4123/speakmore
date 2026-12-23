@@ -24,8 +24,8 @@
 </p>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://media.speakmore.zephyrxiang.com/readme/home-dark.en.b62afdba.webp" />
-  <img src="https://media.speakmore.zephyrxiang.com/readme/home.en.00376692.webp" alt="Speakmore home window: the title Speak it written. Select to translate., the hotkeys of the three features, word count, time saved, speaking rate and daily heatmap, with the active recognition mode" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://media.speakmore.zephyrxiang.com/readme/home-dark.en.bec29417.webp" />
+  <img src="https://media.speakmore.zephyrxiang.com/readme/home.en.b289a52c.webp" alt="Speakmore home window: the title Speak it written. Select to translate., the hotkeys of the three features, word count, time saved, speaking rate and daily heatmap, with the active recognition mode" />
 </picture>
 
 ## Three features
@@ -186,8 +186,8 @@ Open the main window from the menu bar icon or the Dock. The four pages are on t
 
 <table>
   <tr>
-    <td width="50%"><img src="https://media.speakmore.zephyrxiang.com/readme/history.en.750bdaf6.webp" alt="History page: filters for voice input, voice translation and selection translation, with the original shown under each translation" /></td>
-    <td width="50%"><img src="https://media.speakmore.zephyrxiang.com/readme/vocabulary.en.e1ef441d.webp" alt="Dictionary page: twelve names and terms, with search, import and New word, and the supported models at the top right" /></td>
+    <td width="50%"><img src="https://media.speakmore.zephyrxiang.com/readme/history.en.ede83ddb.webp" alt="History page: filters for voice input, voice translation and selection translation, with the original shown under each translation" /></td>
+    <td width="50%"><img src="https://media.speakmore.zephyrxiang.com/readme/vocabulary.en.66467927.webp" alt="Dictionary page: twelve names and terms, with search, import and New word, and the supported models at the top right" /></td>
   </tr>
   <tr>
     <td align="center"><sub>History of the three features, with originals</sub></td>
@@ -233,7 +233,7 @@ Open the main window from the menu bar icon or the Dock. The four pages are on t
 
 <table>
   <tr>
-    <td width="50%"><img src="https://media.speakmore.zephyrxiang.com/readme/onboarding-splash.en.2dae7e63.webp" alt="Onboarding splash: icon, tagline and Get started" /></td>
+    <td width="50%"><img src="https://media.speakmore.zephyrxiang.com/readme/onboarding-splash.en.94111077.webp" alt="Onboarding splash: icon, tagline and Get started" /></td>
     <td width="50%"><img src="https://media.speakmore.zephyrxiang.com/readme/onboarding-features.en.09c9e1ff.webp" alt="Onboarding step 1: feature demo, English speech translated into Chinese in a chat window" /></td>
   </tr>
   <tr>
@@ -250,7 +250,7 @@ Open the main window from the menu bar icon or the Dock. The four pages are on t
   </tr>
   <tr>
     <td><img src="https://media.speakmore.zephyrxiang.com/readme/onboarding-engine.en.5af7c66a.webp" alt="Onboarding step 4: status of hotkeys, permissions and engine, with Open Engine below" /></td>
-    <td><img src="https://media.speakmore.zephyrxiang.com/readme/presets.en.757133bf.webp" alt="The Engine page opened from onboarding, showing recommended setups with monthly cost, check and one-click enable" /></td>
+    <td><img src="https://media.speakmore.zephyrxiang.com/readme/presets.en.afe8378d.webp" alt="The Engine page opened from onboarding, showing recommended setups with monthly cost, check and one-click enable" /></td>
   </tr>
   <tr>
     <td align="center"><sub><b>4</b> · Open Engine</sub></td>
@@ -287,15 +287,15 @@ The **Engine** page has two sections: voice input and voice translation share th
 
 <table>
   <tr>
-    <td width="50%"><img src="https://media.speakmore.zephyrxiang.com/readme/polish.en.ecf8625e.webp" alt="Engine page: the Refine step expanded to DeepSeek, with channels, prices and a check in the details" /></td>
-    <td width="50%"><img src="https://media.speakmore.zephyrxiang.com/readme/engine-lookup.en.d9d18484.webp" alt="Engine page, Selection section: vendors and models in two columns, DeepSeek V4.1 Flash in use" /></td>
+    <td width="50%"><img src="https://media.speakmore.zephyrxiang.com/readme/polish.en.1db82618.webp" alt="Engine page: the Refine step expanded to DeepSeek, with channels, prices and a check in the details" /></td>
+    <td width="50%"><img src="https://media.speakmore.zephyrxiang.com/readme/engine-lookup.en.25531600.webp" alt="Engine page, Selection section: vendors and models in two columns, DeepSeek V4.1 Flash in use" /></td>
   </tr>
   <tr>
     <td align="center"><sub>Voice: Refine model details</sub></td>
     <td align="center"><sub>Selection: its own text model</sub></td>
   </tr>
   <tr>
-    <td colspan="2"><img src="https://media.speakmore.zephyrxiang.com/readme/keys.en.2ee397f8.webp" alt="Keys panel: configuration status of eight platforms and the number of models each provides" /></td>
+    <td colspan="2"><img src="https://media.speakmore.zephyrxiang.com/readme/keys.en.82557719.webp" alt="Keys panel: configuration status of eight platforms and the number of models each provides" /></td>
   </tr>
   <tr>
     <td colspan="2" align="center"><sub>Keys managed per platform</sub></td>
@@ -318,8 +318,8 @@ The **Engine** page has two sections: voice input and voice translation share th
 
 <table>
   <tr>
-    <td width="50%"><img src="https://media.speakmore.zephyrxiang.com/readme/engine.en.0e79092e.webp" alt="Engine page: modes, steps, vendors and models laid out as a tree, with the route in use highlighted" /></td>
-    <td width="50%"><img src="https://media.speakmore.zephyrxiang.com/readme/presets.en.757133bf.webp" alt="Recommended setups: four complete configurations with monthly cost, check and one-click enable" /></td>
+    <td width="50%"><img src="https://media.speakmore.zephyrxiang.com/readme/engine.en.33b8be47.webp" alt="Engine page: modes, steps, vendors and models laid out as a tree, with the route in use highlighted" /></td>
+    <td width="50%"><img src="https://media.speakmore.zephyrxiang.com/readme/presets.en.afe8378d.webp" alt="Recommended setups: four complete configurations with monthly cost, check and one-click enable" /></td>
   </tr>
   <tr>
     <td align="center"><sub>Switching modes on the Engine page</sub></td>
@@ -358,7 +358,7 @@ The **Engine** page has two sections: voice input and voice translation share th
 
 <sub>Median transcription time across 97 real dictations; Windows GPU: RTX 4060 Ti. Vulkan supports NVIDIA, AMD and Intel graphics.</sub>
 
-<img src="https://media.speakmore.zephyrxiang.com/readme/transcribe.en.0958eef9.webp" alt="Engine page, Transcribe step: Chinese and mixed-language scores, time per minute of audio, memory and size of the on-device Qwen3-ASR 0.6B; green marks the best in its group" />
+<img src="https://media.speakmore.zephyrxiang.com/readme/transcribe.en.3305a1b1.webp" alt="Engine page, Transcribe step: Chinese and mixed-language scores, time per minute of audio, memory and size of the on-device Qwen3-ASR 0.6B; green marks the best in its group" />
 
 ## 🔒 Privacy freedom
 
@@ -392,7 +392,7 @@ The **Engine** page has two sections: voice input and voice translation share th
 
 <sub>Voice input is estimated on the basis of the recommended setups above; voice translation and selection translation are medians of real requests (8 and 15 respectively), at list prices.</sub>
 
-<img src="https://media.speakmore.zephyrxiang.com/readme/spend.en.1bbe4da6.webp" alt="Home window spending card: daily spending this month as bars with a trend line, and each model's cost and share below" />
+<img src="https://media.speakmore.zephyrxiang.com/readme/spend.en.a41a457e.webp" alt="Home window spending card: daily spending this month as bars with a trend line, and each model's cost and share below" />
 
 Voice input compared with every Typeless plan (heavy use, 100 dictations a day):
 

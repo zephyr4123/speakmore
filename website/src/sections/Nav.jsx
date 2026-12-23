@@ -74,8 +74,8 @@ export function Nav() {
           className="flex items-center gap-2.5 font-display text-body font-semibold tracking-brand"
           aria-label={m.nav.home}
         >
-          <img src={seal} alt="" width="28" height="28" className="size-7" />
-          SpeakMore
+          <img src={seal} alt="" width="28" height="28" className="size-7 drop-shadow-icon-sm" />
+          Speakmore
         </a>
         <ul className="ml-auto hidden items-center gap-7 text-label text-ink-2 md:flex">{anchors}</ul>
         <div className="ml-auto flex items-center gap-1 md:ml-0">

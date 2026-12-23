@@ -17,7 +17,10 @@ export function Hero() {
   return (
     <section id="top" className="overflow-clip bg-canvas text-ink" aria-labelledby="hero-title">
       <div className="mx-auto flex max-w-6xl flex-col items-center px-5 pt-hero-top text-center sm:px-8">
-        <img src={seal} alt="" width="80" height="80" className="rise size-[clamp(4rem,7vw,5rem)]" />
+        {/* 进场的模糊和图标的投影都用 filter，分在两层，不互相顶掉 */}
+        <span className="rise">
+          <img src={seal} alt="" width="80" height="80" className="size-[clamp(4rem,7vw,5rem)] drop-shadow-icon" />
+        </span>
         <h1 id="hero-title" className="display rise mt-8 text-hero break-keep" style={{ "--d": "80ms" }}>
           {m.hero.title}
         </h1>

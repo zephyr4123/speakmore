@@ -4,7 +4,7 @@
 
 export default {
   meta: {
-    title: "SpeakMore — Speak it written. Select to translate.",
+    title: "Speakmore — Speak it written. Select to translate.",
     description:
       "Voice input, voice translation and selection translation, each one hotkey away. Free and open source for Mac and Windows. Your model, your mode, your cost.",
   },
@@ -16,15 +16,15 @@ export default {
     privacy: "Privacy",
     developers: "Developers",
     download: "Download",
-    github: "SpeakMore on GitHub",
-    home: "SpeakMore home",
+    github: "Speakmore on GitHub",
+    home: "Speakmore home",
   },
   hero: {
     title: "Speak it written. Select to translate.",
     // {wbr}：可以折行的地方（Hero.jsx 换成 <wbr>）。英文在空格处本来就能折，这里放一个只为和中文的占位一致
     lead: "Free, open-source voice input and translation{wbr} for Mac and Windows",
     shotAlt:
-      "SpeakMore's home window: the hotkeys of the three features, words, time saved, pace and a daily heatmap, with the active mode at the top right",
+      "Speakmore's home window: the hotkeys of the three features, words, time saved, pace and a daily heatmap, with the active mode at the top right",
     barAlt: "The floating bar during dictation: cancel, a live waveform, done",
   },
   // How keys are written: the right-hand key is named differently on Mac and Windows; shown for the visitor's system
